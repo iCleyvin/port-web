@@ -1,0 +1,12 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+.env
+# Nunca entran archivos de juegos
+*.iso
+*.xex
+*.xbe
+*.exe
+*.forge
+*.apk

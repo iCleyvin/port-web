@@ -1,0 +1,10 @@
+name: Another game or an idea / Otro juego o una idea
+description: A port you would like to see here, or something to improve. / Un port que te gustaría ver aquí, o algo que mejorar.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Tell us / Cuéntanos
+      description: If it is a game, link to its Android port. / Si es un juego, pon el enlace de su port para Android.
+    validations: { required: true }

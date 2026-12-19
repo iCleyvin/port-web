@@ -1,0 +1,48 @@
+name: Problem with the page / Problema con la página
+description: Your copy is rejected, saving fails, or a step is not clear. / No acepta tu copia, no guarda o un paso no se entiende.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write in English or Spanish. **Never attach game files.**
+        Escribe en inglés o en español. **No adjuntes archivos del juego.**
+  - type: dropdown
+    id: game
+    attributes:
+      label: Game / Juego
+      options:
+        [
+          "Prince of Persia: The Forgotten Sands",
+          "Need for Speed: Most Wanted",
+          "Need for Speed: Underground 2",
+        ]
+    validations: { required: true }
+  - type: dropdown
+    id: step
+    attributes:
+      label: Where does it stop? / ¿Dónde se queda?
+      options:
+        - Installing the app / Instalar la app
+        - Loading my copy / Cargar mi copia
+        - Saving / Guardar
+        - Moving it to the phone / Pasarlo al teléfono
+        - Other / Otro
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / ¿Qué pasó?
+      description: Copy the message you see; a screenshot helps. / Copia el mensaje que ves; una captura ayuda.
+    validations: { required: true }
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and system / Navegador y sistema
+      placeholder: Chrome, Windows 11
+    validations: { required: true }
+  - type: input
+    id: size
+    attributes:
+      label: Size of your file / Tamaño de tu archivo
+      placeholder: 7.3 GB

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: The Forgotten Sands does not work on my phone / Las Arenas Olvidadas no me va en el teléfono
+    url: https://github.com/iCleyvin/ForgottenSands/issues/new/choose
+    about: Problems inside the game go there. / Los problemas dentro del juego van allí.
