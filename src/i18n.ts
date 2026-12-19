@@ -131,7 +131,7 @@ const es: Texts = {
     saveZip: 'Guardar en un ZIP',
     otherWay: 'Otra forma de guardarlo',
     otherWayUnpacked:
-      'Guarda los archivos sueltos en una carpeta, en vez de en uno solo. Ocupa menos en el teléfono durante la instalación, pero hay que copiarla con cable a su sitio exacto.',
+      'Guarda los archivos sueltos en una carpeta, en vez de en uno solo. Hay que copiarla con cable a su sitio exacto.',
     saving: 'Guardando. No cierres esta página.',
     cancel: 'Cancelar',
     saved: (name) => `Listo: ${name} está guardado.`,
@@ -301,7 +301,7 @@ const en: Texts = {
     saveZip: 'Save as a ZIP',
     otherWay: 'Another way to save it',
     otherWayUnpacked:
-      'Saves the files loose in a folder instead of in a single file. It takes less space on the phone during setup, but you have to copy it by cable to its exact place.',
+      'Saves the files loose in a folder instead of in a single file. You have to copy it by cable to its exact place.',
     saving: 'Saving. Keep this page open.',
     cancel: 'Cancel',
     saved: (name) => `Done: ${name} is saved.`,
