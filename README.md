@@ -2,8 +2,11 @@
 
 [Español](README.es.md)
 
-**[port.cleyvin.dev](https://port.cleyvin.dev)** gets your own copy of a game ready for its unofficial Android port.
-Choose the game, load your copy, and save a file that is ready for the phone, with the exact folder it goes in.
+> **Closed on 2026-12-20.** [Forgotten Sands Mali](https://github.com/iCleyvin/ForgottenSands#install) now takes the original
+> disc image and sets the game up by itself, so the page at port.cleyvin.dev is no longer online. The code stays here to read.
+
+A page that got your own copy of a game ready for its unofficial Android port: you chose the game, loaded your copy and
+saved a file ready for the phone. This is how it worked:
 
 - Works in the browser, on Windows, Linux and Mac. There is nothing to install.
 - **Nothing is uploaded.** The page reads the disc on your own device, and its security policy blocks the usual ways to upload a file.

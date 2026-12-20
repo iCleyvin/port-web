@@ -2,8 +2,11 @@
 
 [English](README.md)
 
-**[port.cleyvin.dev](https://port.cleyvin.dev)** prepara tu propia copia de un juego para su port no oficial de Android.
-Elige el juego, carga tu copia y guarda un archivo listo para el teléfono, con la carpeta exacta donde va.
+> **Cerrada el 2026-12-20.** [Forgotten Sands Mali](https://github.com/iCleyvin/ForgottenSands/blob/pova/README.es.md#instalar) ya acepta
+> el disco original y prepara el juego ella sola, así que la página port.cleyvin.dev ya no está en línea. El código se queda aquí para leerlo.
+
+Una página que preparaba tu propia copia de un juego para su port no oficial de Android: elegías el juego, cargabas tu copia
+y guardabas un archivo listo para el teléfono. Así funcionaba:
 
 - Funciona en el navegador, en Windows, Linux y Mac. No hay que instalar nada.
 - **No se sube nada.** La página lee el disco en tu propio equipo, y su política de seguridad bloquea las vías normales de subida.
