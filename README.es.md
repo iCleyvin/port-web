@@ -30,10 +30,11 @@ Preact, TypeScript y Vite. Necesita Node 22 o más nuevo.
 npm ci
 npm run dev      # http://localhost:5173
 npm run check    # estilo, pruebas unitarias, compilación y navegadores
+npm run check:docker    # lo mismo y la imagen final, solo con Docker
 ```
 
 Cómo está organizado el código y cómo añadir un juego: [CONTRIBUTING.md](CONTRIBUTING.md) (en inglés).
-Para alojarlo: pon el token de un túnel de Cloudflare en `.env` (`TUNNEL_TOKEN=…`) y ejecuta `docker compose up -d --build`.
+Para alojarlo: pon el token de un túnel de Cloudflare en `.env` (`TUNNEL_TOKEN=…`) y ejecuta `npm run deploy`: publica `main` solo si pasan todas las pruebas. Con `DOCKER_HOST=ssh://mi-servidor`, todo se compila y se prueba en ese servidor.
 
 ## Licencia
 

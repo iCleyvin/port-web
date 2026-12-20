@@ -4,7 +4,7 @@ Issues and pull requests are welcome, in English or Spanish.
 
 1. Branch from `main`: `fix/…`, `feat/…` or `docs/…`. Nothing goes straight to `main`.
 2. `npm ci`, then `npm run dev` to work and `npm run check` before opening the pull request.
-3. CI must pass: lint, types, unit tests, and Chromium, Firefox and a phone-sized browser.
+3. GitHub runs no checks here. Before merging we run `npm run check:docker` on our own server: lint, types, unit tests, Chromium, Firefox, a phone-sized browser and the final image.
 
 ## Where things are
 

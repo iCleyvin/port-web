@@ -30,10 +30,11 @@ Preact, TypeScript and Vite. Needs Node 22 or newer.
 npm ci
 npm run dev      # http://localhost:5173
 npm run check    # lint, unit tests, build and browsers
+npm run check:docker    # the same and the final image, with nothing but Docker
 ```
 
 How the code is laid out and how to add a game: [CONTRIBUTING.md](CONTRIBUTING.md).
-To host it: put a Cloudflare tunnel token in `.env` (`TUNNEL_TOKEN=…`) and run `docker compose up -d --build`.
+To host it: put a Cloudflare tunnel token in `.env` (`TUNNEL_TOKEN=…`) and run `npm run deploy`: it publishes `main` only if every check passes. With `DOCKER_HOST=ssh://my-server`, everything is built and tested on that server.
 
 ## License
 
