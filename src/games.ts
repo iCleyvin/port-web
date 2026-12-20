@@ -2,12 +2,18 @@
 
 export type GameId = 'forgotten-sands' | 'most-wanted' | 'underground-2';
 
+/** Who made an app that is not ours, and the SHA-256 of the file we linked to: `npm run check:apps` tells if it changes. */
+interface Author {
+  name: string;
+  sha256: string;
+}
+
 interface GameBase {
   id: GameId;
   title: string;
   platform: string;
   /** null until our build is published. */
-  app: { url: string; size: string; author?: string } | null;
+  app: { url: string; size: string; author?: Author } | null;
   repo: string;
   issues: string;
   android: string;
@@ -71,7 +77,10 @@ export const GAMES: readonly Game[] = [
     app: {
       url: 'https://github.com/RanggaCasper/MostWanted-Android/releases/download/v1.4.0/MostWanted-1.4.0.apk',
       size: '39 MB',
-      author: 'RanggaCasper',
+      author: {
+        name: 'RanggaCasper',
+        sha256: '6df5220be15126c64801f8b87cdaa7868c78dc53ddbb1b630fa8ca088d5def69',
+      },
     },
     repo: 'https://github.com/RanggaCasper/MostWanted-Android',
     issues: 'https://github.com/RanggaCasper/MostWanted-Android/issues',
@@ -94,7 +103,10 @@ export const GAMES: readonly Game[] = [
     app: {
       url: 'https://github.com/codepdbh/nfsu2-recompiled/releases/download/v0.14.21/NFSU2-AndroidEvolved-v0.14.21-arm64.apk',
       size: '70 MB',
-      author: 'codepdbh',
+      author: {
+        name: 'codepdbh',
+        sha256: '2186f97ddb2587e4c7d4304d0e2b32c77036c74137452bcb1d86166518ab361d',
+      },
     },
     repo: 'https://github.com/codepdbh/nfsu2-recompiled',
     issues: 'https://github.com/codepdbh/nfsu2-recompiled/issues',
