@@ -49,7 +49,7 @@ export const GAMES: readonly Game[] = [
     title: 'Prince of Persia: The Forgotten Sands',
     platform: 'Xbox 360',
     source: 'disc',
-    app: null,
+    app: { url: `${FORK}/releases/latest/download/ForgottenSands-Mali.apk`, size: '114 MB' },
     repo: FORK,
     issues: `${FORK}/issues/new/choose`,
     android: '11',
