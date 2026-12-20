@@ -11,7 +11,7 @@ services:
     security_opt: ["no-new-privileges:true"]
     mem_limit: 64m
   tunnel:
-    image: cloudflare/cloudflared:latest
+    image: cloudflare/cloudflared:2026.12.2
     command: tunnel --no-autoupdate --metrics 127.0.0.1:20241 run
     environment:
       TUNNEL_TOKEN: ${TUNNEL_TOKEN:?}

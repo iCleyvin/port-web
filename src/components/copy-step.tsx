@@ -12,6 +12,20 @@ type State =
 
 const asProblem = (error: unknown) => (error instanceof Problem ? error : new Problem('unreadable'));
 
+/**
+ * What Android may call an .iso, so that none is greyed out; archives too, to explain that they must be extracted.
+ * Without a list Chrome asks for the camera first.
+ */
+const PHONE_TYPES = [
+  '.iso',
+  'application/octet-stream',
+  'application/x-iso9660-image',
+  'application/x-cd-image',
+  'application/zip',
+  'application/x-7z-compressed',
+  'application/vnd.rar',
+].join();
+
 export function CopyStep({ game, onSaved }: { game: Game; onSaved: (shape: Shape) => void }) {
   const t = useTexts();
   const [state, setState] = useState<State>({ is: 'empty' });
@@ -89,8 +103,7 @@ function DropZone({ game, busy, onFiles }: DropZoneProps) {
         }}
         type="file"
         hidden
-        // Android does not know the type of an .iso and would grey it out
-        {...(isFolder || isPhone() ? {} : { accept: '.iso' })}
+        {...(isFolder ? {} : { accept: isPhone() ? PHONE_TYPES : '.iso' })}
         onChange={({ currentTarget }) => {
           const files = currentTarget.files ? filesFromInput(currentTarget.files) : [];
           if (files.length) onFiles(files);

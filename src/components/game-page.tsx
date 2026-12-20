@@ -2,6 +2,7 @@ import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
 import { type Game, SITE_REPO } from '../games';
 import { useTexts } from '../i18n';
+import { isPhone } from '../platform';
 import { CopyStep } from './copy-step';
 import { MoveStep } from './move-step';
 
@@ -73,7 +74,9 @@ function AppStep({ game }: { game: Game }) {
           <a class="button" href={app.url}>
             {t.app.download(app.size)}
           </a>
-          <p>{t.app.unknown}</p>
+          <p>
+            {!isPhone() && t.app.openOnPhone} {t.app.unknown}
+          </p>
           {app.author && <p class="small">{t.app.by(app.author)}</p>}
         </>
       ) : (

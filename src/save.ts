@@ -2,6 +2,7 @@
 
 import type { SourceFile } from './check';
 import { buildZip } from './disc/zip';
+import { isPhone } from './platform';
 
 const CHUNK = 16 << 20;
 
@@ -66,7 +67,8 @@ function download(name: string, blob: Blob): SaveResult {
 
 export function saveFile(name: string, blob: Blob, { signal, onProgress }: SaveOptions): Promise<SaveResult> {
   return orCancelled(async () => {
-    if (!('showSaveFilePicker' in window)) return download(name, blob);
+    // Android's dialog writes the file twice and checks it in between: over 4 minutes for 5 GB, against 1
+    if (isPhone() || !('showSaveFilePicker' in window)) return download(name, blob);
     const handle = await window.showSaveFilePicker({ suggestedName: name });
     await writeBlob(handle, blob, signal, counter(blob.size, onProgress));
     return 'saved';

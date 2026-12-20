@@ -28,6 +28,7 @@ interface Texts {
   app: {
     download: (size: string) => string;
     by: (author: string) => string;
+    openOnPhone: string;
     unknown: string;
     soon: string;
     follow: string;
@@ -50,6 +51,7 @@ interface Texts {
     otherWay: string;
     otherWayUnpacked: string;
     saving: string;
+    finishing: string;
     cancel: string;
     saved: (name: string) => string;
     savedFolder: (name: string) => string;
@@ -104,8 +106,9 @@ const es: Texts = {
   app: {
     download: (size) => `Descargar la app (${size})`,
     by: (author) => `Hecha por ${author}. Nuestra versión para móviles modestos aún no está publicada.`,
+    openOnPhone: 'Abre esta página en el teléfono y descárgala desde ahí.',
     unknown:
-      'Abre esta página en el teléfono y descárgala desde ahí. Android avisará de que no viene de Play Store: toca Ajustes, activa «Permitir de esta fuente» y vuelve atrás.',
+      'Android avisará de que no viene de Play Store: toca Ajustes, activa «Permitir de esta fuente» y vuelve atrás.',
     soon: 'La app todavía no está publicada. Puedes ir preparando los archivos del juego.',
     follow: 'Seguir el proyecto en GitHub',
     requirements: (android, space) =>
@@ -133,6 +136,8 @@ const es: Texts = {
     otherWayUnpacked:
       'Guarda los archivos sueltos en una carpeta, en vez de en uno solo. Hay que copiarla con cable a su sitio exacto.',
     saving: 'Guardando. No cierres esta página.',
+    finishing:
+      'Ya casi: el navegador está repasando el archivo. Puede tardar unos minutos; no cierres esta página.',
     cancel: 'Cancelar',
     saved: (name) => `Listo: ${name} está guardado.`,
     savedFolder: (name) => `Listo: la carpeta ${name} está guardada.`,
@@ -274,8 +279,9 @@ const en: Texts = {
   app: {
     download: (size) => `Download the app (${size})`,
     by: (author) => `Made by ${author}. Our version for budget phones is not published yet.`,
+    openOnPhone: 'Open this page on your phone and download it there.',
     unknown:
-      'Open this page on your phone and download it there. Android will warn that it is not from the Play Store: tap Settings, turn on “Allow from this source” and go back.',
+      'Android will warn that it is not from the Play Store: tap Settings, turn on “Allow from this source” and go back.',
     soon: 'The app is not published yet. You can get the game files ready in the meantime.',
     follow: 'Follow it on GitHub',
     requirements: (android, space) =>
@@ -303,6 +309,8 @@ const en: Texts = {
     otherWayUnpacked:
       'Saves the files loose in a folder instead of in a single file. You have to copy it by cable to its exact place.',
     saving: 'Saving. Keep this page open.',
+    finishing:
+      'Almost there: your browser is checking the file. It can take a few minutes; keep this page open.',
     cancel: 'Cancel',
     saved: (name) => `Done: ${name} is saved.`,
     savedFolder: (name) => `Done: the ${name} folder is saved.`,
@@ -419,13 +427,28 @@ export const TEXTS: Record<Lang, Texts> = { es, en };
 
 const STORED = 'lang';
 
+/** A browser that blocks site data throws at the mere mention of localStorage: the page works without it. */
+function storedLang(): string | null {
+  try {
+    return localStorage.getItem(STORED);
+  } catch {
+    return null;
+  }
+}
+
 export function initialLang(): Lang {
-  const stored = localStorage.getItem(STORED);
+  const stored = storedLang();
   if (stored === 'es' || stored === 'en') return stored;
   return navigator.language.toLowerCase().startsWith('es') ? 'es' : 'en';
 }
 
-export const rememberLang = (lang: Lang) => localStorage.setItem(STORED, lang);
+export function rememberLang(lang: Lang): void {
+  try {
+    localStorage.setItem(STORED, lang);
+  } catch {
+    // not remembered: the choice lasts until the page is closed
+  }
+}
 
 export const LangContext = createContext<Lang>('en');
 export const useTexts = () => TEXTS[useContext(LangContext)];

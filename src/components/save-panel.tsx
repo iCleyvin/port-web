@@ -2,6 +2,7 @@ import { useContext, useEffect, useRef, useState } from 'preact/hooks';
 import type { Cargo } from '../check';
 import type { Game } from '../games';
 import { formatSize, LangContext, useTexts } from '../i18n';
+import { isPhone } from '../platform';
 import { canSaveFolders, type SaveOptions, type SaveResult, saveFile, saveFolder, saveZip } from '../save';
 import type { Shape } from './game-page';
 
@@ -48,7 +49,8 @@ function useWays(game: Game, cargo: Cargo): Way[] {
         },
       ]
     : [];
-  return canSaveFolders() ? [...single, folder] : single;
+  // a loose folder has to be copied by cable: no use to someone who is already on the phone
+  return canSaveFolders() && !isPhone() ? [...single, folder] : single;
 }
 
 function useLeaveWarning(active: boolean) {
@@ -123,7 +125,7 @@ function Saving({ done, total, onCancel }: { done: number; total: number; onCanc
   return (
     <div class="save">
       <label class="progress">
-        {t.copy.saving}
+        {done < total ? t.copy.saving : t.copy.finishing}
         <progress value={done} max={total} />
         <span class="small">
           {formatSize(done, lang)} / {formatSize(total, lang)}

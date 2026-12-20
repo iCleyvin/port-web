@@ -51,6 +51,12 @@ test('from the shelf to a file ready for the phone', async ({ page, isMobile }) 
   else await expect(page.locator('.phone')).toContainText('DownloadForgottenSands.iso');
 });
 
+test('a phone is told which files to show, or Chrome asks for the camera', async ({ page, isMobile }) => {
+  await page.goto('/#forgotten-sands');
+  const accept = await page.locator('input[type=file]').getAttribute('accept');
+  expect(accept).toMatch(isMobile ? /octet-stream/ : /^\.iso$/);
+});
+
 test('explains what is wrong with a copy, and lets you try again', async ({ page }) => {
   await page.goto('/#most-wanted');
   await page.setInputFiles('input[type=file]', {
@@ -111,6 +117,21 @@ test('the language can be changed and is remembered', async ({ page }) => {
   );
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+});
+
+test('works in a browser that blocks site data', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'localStorage', {
+      get() {
+        throw new DOMException('denied', 'SecurityError');
+      },
+    });
+  });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'English' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'Which game are you taking to your phone?',
+  );
 });
 
 test('nothing is sent anywhere while a copy is loaded', async ({ page }) => {
