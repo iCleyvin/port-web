@@ -6,7 +6,7 @@
 Elige el juego, carga tu copia y guarda un archivo listo para el teléfono, con la carpeta exacta donde va.
 
 - Funciona en el navegador, en Windows, Linux y Mac. No hay que instalar nada.
-- **No se sube nada.** La página lee el disco en tu propio equipo, y su política de seguridad le impide enviar datos.
+- **No se sube nada.** La página lee el disco en tu propio equipo, y su política de seguridad bloquea las vías normales de subida.
 - Te dice si la copia es de otra versión, está incompleta o comprimida, y qué hacer.
 - Quita lo que el juego no necesita: una imagen de Xbox 360 de 7,8 GB se queda en 4,9 GB.
 
@@ -30,7 +30,7 @@ Preact, TypeScript y Vite. Necesita Node 22 o más nuevo.
 npm ci
 npm run dev      # http://localhost:5173
 npm run check    # estilo, pruebas unitarias, compilación y navegadores
-npm run check:docker    # lo mismo y la imagen final, solo con Docker
+npm run check:docker    # lo mismo, vulnerabilidades conocidas y la imagen final, solo con Docker
 ```
 
 Cómo está organizado el código y cómo añadir un juego: [CONTRIBUTING.md](CONTRIBUTING.md) (en inglés).

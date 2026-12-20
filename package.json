@@ -17,6 +17,7 @@
     "e2e": "playwright test",
     "check": "npm run lint && npm run test && npm run build && npm run e2e",
     "check:docker": "scripts/check.sh",
+    "check:apps": "node scripts/check-apps.ts",
     "deploy": "scripts/deploy.sh"
   },
   "dependencies": {

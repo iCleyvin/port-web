@@ -6,7 +6,7 @@
 Choose the game, load your copy, and save a file that is ready for the phone, with the exact folder it goes in.
 
 - Works in the browser, on Windows, Linux and Mac. There is nothing to install.
-- **Nothing is uploaded.** The page reads the disc on your own device, and its security policy stops it from sending anything.
+- **Nothing is uploaded.** The page reads the disc on your own device, and its security policy blocks the usual ways to upload a file.
 - Tells you if the copy is the wrong release, incomplete or compressed, and what to do.
 - Leaves out what the game does not need: a 7.8 GB Xbox 360 image becomes 4.9 GB.
 
@@ -30,7 +30,7 @@ Preact, TypeScript and Vite. Needs Node 22 or newer.
 npm ci
 npm run dev      # http://localhost:5173
 npm run check    # lint, unit tests, build and browsers
-npm run check:docker    # the same and the final image, with nothing but Docker
+npm run check:docker    # the same, known vulnerabilities and the final image, with nothing but Docker
 ```
 
 How the code is laid out and how to add a game: [CONTRIBUTING.md](CONTRIBUTING.md).

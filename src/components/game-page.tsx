@@ -77,7 +77,7 @@ function AppStep({ game }: { game: Game }) {
           <p>
             {!isPhone() && t.app.openOnPhone} {t.app.unknown}
           </p>
-          {app.author && <p class="small">{t.app.by(app.author)}</p>}
+          {app.author && <p class="small">{t.app.by(app.author.name)}</p>}
         </>
       ) : (
         <p>
