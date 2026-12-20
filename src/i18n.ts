@@ -184,6 +184,10 @@ const es: Texts = {
       `A la carpeta le falta: ${detail}.`,
       'Reinstala el juego y vuelve a cargarla.',
     ],
+    repeated: (_g, detail) => [
+      `Hay dos archivos con el mismo nombre: ${detail}.`,
+      'Solo cambian las mayúsculas, y en el teléfono serían el mismo. Deja el del juego original.',
+    ],
     unreadable: () => [
       'El navegador no pudo leer el archivo.',
       'Comprueba que sigue en su sitio y vuelve a elegirlo.',
@@ -353,6 +357,10 @@ const en: Texts = {
     'missing-folders': (_g, detail) => [
       `The folder is missing: ${detail}.`,
       'Reinstall the game and load it again.',
+    ],
+    repeated: (_g, detail) => [
+      `Two files have the same name: ${detail}.`,
+      'Only upper and lower case differ, and on the phone they would be the same one. Keep the one from the original game.',
     ],
     unreadable: () => [
       'The browser could not read the file.',

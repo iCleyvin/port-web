@@ -34,3 +34,44 @@ export const UNDERGROUND: Contents = {
   'TRACKS/STREAML4RA.BUN': 'city',
   'Support/readme.txt': 'junk',
 };
+
+const SECTOR = 2048;
+
+interface RawEntry {
+  name: string;
+  sector: number;
+  size: number;
+  folder: boolean;
+}
+
+/** A disc written by hand, one sector per folder: for the ones no writer would make. The first folder is the root. */
+export function makeRawDisc(folders: RawEntry[][]): Blob {
+  const bytes = new Uint8Array((33 + folders.length) * SECTOR);
+  const view = new DataView(bytes.buffer);
+  bytes.set(new TextEncoder().encode('MICROSOFT*XBOX*MEDIA'), 32 * SECTOR);
+  view.setUint32(32 * SECTOR + 20, 33, true);
+  view.setUint32(32 * SECTOR + 24, SECTOR, true);
+  folders.forEach((entries, i) => {
+    let at = 0;
+    entries.forEach(({ name, sector, size, folder }, n) => {
+      const start = (33 + i) * SECTOR + at;
+      const length = (14 + name.length + 3) & ~3;
+      at += length;
+      view.setUint16(start + 2, n + 1 < entries.length ? at / 4 : 0, true);
+      view.setUint32(start + 4, sector, true);
+      view.setUint32(start + 8, size, true);
+      view.setUint8(start + 12, folder ? 0x10 : 0x80);
+      view.setUint8(start + 13, name.length);
+      bytes.set(new TextEncoder().encode(name), start + 14);
+    });
+  });
+  return new Blob([bytes]);
+}
+
+/** Every folder holds the next one twice: 33 sectors that would take 2^32 reads. */
+export const makeEndlessDisc = (): Blob =>
+  makeRawDisc(
+    Array.from({ length: 33 }, (_, i) =>
+      i === 32 ? [] : ['a', 'b'].map((name) => ({ name, sector: 34 + i, size: SECTOR, folder: true })),
+    ),
+  );

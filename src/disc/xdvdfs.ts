@@ -16,8 +16,13 @@ const TIME_SIZE = 8;
 const ENTRY_HEAD = 14;
 const FOLDER = 0x10;
 const NORMAL_FILE = 0x80;
-const MAX_TABLE = 16 << 20;
+/** What all the folder tables of a disc may take together. Real ones take a few hundred KB. */
+const MAX_TABLES = 16 << 20;
+const MAX_FILES = 100_000;
+const MAX_PATH = 512;
 const MAX_DEPTH = 32;
+/** An entry points at the next ones with 16 bits, in units of 4 bytes. */
+const MAX_ENTRY_AT = 0xffff * 4;
 
 export interface DiscFile {
   path: string;
@@ -93,26 +98,42 @@ function parseTable(table: Uint8Array): Entry[] {
   return entries;
 }
 
-const isSafeName = (name: string) => name !== '.' && name !== '..' && !/[/\\:*?"<>|]/.test(name);
+/** Windows also drops the dots and spaces at the end of a name: '.. ' would become '..'. */
+export const isSafeName = (name: string) =>
+  !/[/\\:*?"<>|]|[. ]$/.test(name) && ![...name].some((c) => c < ' ');
+
+/** The first path that Windows and Android take for another one of the list: they ignore upper and lower case. */
+export function findRepeated(files: { path: string }[]): string | undefined {
+  const seen = new Set<string>();
+  return files.find(({ path }) => {
+    const key = path.toLowerCase();
+    return seen.has(key) || !seen.add(key);
+  })?.path;
+}
 
 /** Lists the files of a disc image. Throws DiscError. */
 export async function readDisc(blob: Blob): Promise<Disc> {
   const { base, volume } = await findVolume(blob);
   const view = new DataView(volume.buffer);
   const files: DiscFile[] = [];
+  let tables = 0;
 
   async function walk(sector: number, size: number, prefix: string, depth: number): Promise<void> {
     if (!size) return;
-    if (depth > MAX_DEPTH || size > MAX_TABLE) throw new DiscError('damaged');
+    // Whole sectors: folders that contain each other many times run out too, however small they are
+    tables += sectorsOf(size) * SECTOR;
+    if (depth > MAX_DEPTH || tables > MAX_TABLES || files.length > MAX_FILES) throw new DiscError('damaged');
     for (const entry of parseTable(await bytesOf(blob, base + sector * SECTOR, size))) {
       if (!isSafeName(entry.name)) continue;
       const path = prefix + entry.name;
+      if (path.length > MAX_PATH) throw new DiscError('damaged');
       if (entry.folder) await walk(entry.sector, entry.size, `${path}/`, depth + 1);
       else files.push({ path, size: entry.size, offset: base + entry.sector * SECTOR });
     }
   }
 
   await walk(view.getUint32(20, true), view.getUint32(24, true), '', 0);
+  if (findRepeated(files)) throw new DiscError('damaged');
   files.sort((a, b) => a.offset - b.offset);
   return { files, time: volume.slice(TIME_AT, TIME_AT + TIME_SIZE) };
 }
@@ -191,6 +212,7 @@ function placeEntries(folder: FolderNode): void {
     if (!branch) return;
     const length = (ENTRY_HEAD + branch.item.name.length + 3) & ~3;
     if ((at % SECTOR) + length > SECTOR) at = sectorsOf(at) * SECTOR; // an entry never crosses a sector
+    if (at > MAX_ENTRY_AT) throw new RangeError('folder-too-big');
     branch.at = at;
     at += length;
     folder.placed.push(branch);

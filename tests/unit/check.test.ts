@@ -70,4 +70,18 @@ describe('checkFolder', () => {
       checkFolder(underground, listOf({ ...UNDERGROUND, 'SPEED2.EXE': 'other' })),
     ).rejects.toMatchObject({ code: 'other-release' });
   });
+
+  it('rejects two files that are the same one for Windows and Android', async () => {
+    const twice = [...listOf(UNDERGROUND), ...listOf({ 'speed2.exe': 'other' })];
+    await expect(checkFolder(underground, twice)).rejects.toMatchObject({
+      code: 'repeated',
+      detail: 'SPEED2.EXE',
+    });
+  });
+
+  it('leaves out names that would leave the folder when the ZIP is opened', async () => {
+    const copy = listOf({ ...UNDERGROUND, 'CARS/..\\..\\x.bat': 'bad', 'CARS/../../y.bat': 'bad' });
+    const cargo = await checkFolder(underground, copy);
+    expect(cargo.files.filter((f) => f.path.endsWith('.bat'))).toEqual([]);
+  });
 });

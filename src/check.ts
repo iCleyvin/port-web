@@ -1,6 +1,6 @@
 /** Looks at what the player chose and says whether the port can use it. Nothing here touches the page. */
 
-import { buildDisc, DiscError, type DiscFile, readDisc } from './disc/xdvdfs';
+import { buildDisc, DiscError, type DiscFile, findRepeated, isSafeName, readDisc } from './disc/xdvdfs';
 import type { DiscGame, FolderGame, Game } from './games';
 
 export interface SourceFile {
@@ -26,6 +26,7 @@ export type ProblemCode =
   | 'damaged'
   | 'no-executable'
   | 'missing-folders'
+  | 'repeated' // two names that only differ in case
   | 'unreadable';
 
 export class Problem extends Error {
@@ -102,9 +103,13 @@ function findRoot(game: FolderGame, files: SourceFile[]): string {
   return roots[0];
 }
 
-/** The path the port expects, or null for something it does not use. Android can tell upper and lower case apart. */
+/**
+ * The path the port expects, or null for something it does not use. Android can tell upper and lower case apart.
+ * Nothing in the game has a name that Windows does not allow, and in a ZIP it could end outside its folder.
+ */
 function expectedPath(game: FolderGame, path: string): string | null {
   const [first = '', ...rest] = path.split('/');
+  if (!rest.every(isSafeName)) return null;
   const known = (rest.length ? game.folders : game.files).find((name) => samePath(name, first));
   return known ? [known, ...rest].join('/') : null;
 }
@@ -115,6 +120,9 @@ export async function checkFolder(game: FolderGame, chosen: SourceFile[]): Promi
     const target = path.startsWith(root) ? expectedPath(game, path.slice(root.length)) : null;
     return target ? [{ path: target, blob }] : [];
   });
+  const repeated = findRepeated(files);
+  if (repeated) throw new Problem('repeated', repeated);
+
   const missing = game.required.filter((folder) => !files.some((f) => f.path.startsWith(`${folder}/`)));
   if (missing.length) throw new Problem('missing-folders', missing.join(', '));
 
